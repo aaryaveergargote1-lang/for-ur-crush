@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One More Chance? 💖</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+body{
+background:linear-gradient(135deg,#ffb6d9,#ff8cc8,#ff66b2);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+position:relative;
+}
+
+/* ---------------- LOADING SCREEN ---------------- */
+
+#loadingScreen{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#ffb6d9,#ff8cc8,#ff66b2);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+transition:1s;
+}
+
+.loading-heart{
+font-size:80px;
+animation:pulse 1s infinite;
+}
+
+.loading-text{
+margin-top:20px;
+font-size:1.3rem;
+font-weight:600;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.25);}
+100%{transform:scale(1);}
+}
+
+/* ---------------- BACKGROUND ---------------- */
+
+.hearts{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+font-size:22px;
+opacity:.5;
+animation:floatHeart linear infinite;
+}
+
+@keyframes floatHeart{
+from{
+transform:translateY(100vh);
+opacity:0;
+}
+to{
+transform:translateY(-120vh);
+opacity:1;
+}
+}
+
+.sparkle{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 15px white;
+animation:sparkleAnim 2s linear forwards;
+pointer-events:none;
+}
+
+@keyframes sparkleAnim{
+0%{
+opacity:0;
+transform:scale(0);
+}
+50%{
+opacity:1;
+transform:scale(1);
+}
+100%{
+opacity:0;
+transform:scale(0);
+}
+}
+
+/* ---------------- MUSIC BUTTON ---------------- */
+
+.music-btn{
+position:fixed;
+top:20px;
+right:20px;
+z-index:1000;
+border:none;
+padding:12px 18px;
+border-radius:30px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(15px);
+color:white;
+font-weight:600;
+cursor:pointer;
+box-shadow:0 8px 30px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.music-btn:hover{
+transform:scale(1.05);
+}
+
+/* ---------------- GLASS CARD ---------------- */
+
+.glass{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.2);
+box-shadow:0 8px 32px rgba(0,0,0,.15);
+border-radius:25px;
+}
+
+/* ---------------- MAIN WRAPPER ---------------- */
+
+.wrapper{
+width:95%;
+max-width:900px;
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+gap:20px;
+padding:20px;
+}
+
+/* ---------------- COUNTER ---------------- */
+
+.counter-card{
+width:100%;
+padding:25px;
+}
+
+.counter{
+font-size:2rem;
+font-weight:800;
+}
+
+.counter-sub{
+margin-top:10px;
+opacity:.9;
+}
+
+/* ---------------- REASONS ---------------- */
+
+.reason-card{
+width:100%;
+padding:25px;
+}
+
+.reason-title{
+font-size:1.3rem;
+margin-bottom:15px;
+font-weight:700;
+}
+
+.reason-number{
+font-size:1rem;
+opacity:.8;
+margin-bottom:8px;
+}
+
+.reason-text{
+font-size:1.4rem;
+font-weight:700;
+min-height:50px;
+}
+
+/* ---------------- QUESTION ---------------- */
+
+#questionSection{
+width:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:25px;
+}
+
+.question{
+font-size:2rem;
+font-weight:800;
+max-width:700px;
+line-height:1.4;
+text-shadow:0 0 20px rgba(255,255,255,.3);
+}
+
+.buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+position:relative;
+min-height:120px;
+width:100%;
+}
+
+.btn{
+border:none;
+padding:18px 35px;
+border-radius:50px;
+font-size:1.1rem;
+font-weight:700;
+cursor:pointer;
+transition:.35s;
+color:white;
+}
+
+.yes-btn{
+background:#ff4da6;
+box-shadow:0 0 25px rgba(255,77,166,.6);
+}
+
+.yes-btn:hover{
+transform:scale(1.08);
+}
+
+.no-btn{
+background:#666;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+position:relative;
+}
+
+.no-btn:hover{
+transform:scale(1.05);
+}
+
+/* ---------------- CELEBRATION ---------------- */
+
+#celebration{
+display:none;
+width:100%;
+padding:35px;
+animation:fadeIn 1s;
+}
+
+.celebrate-title{
+font-size:2rem;
+font-weight:800;
+margin-bottom:20px;
+}
+
+.celebrate-text{
+font-size:1.2rem;
+line-height:1.8;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* ---------------- FINAL SCREEN ---------------- */
+
+#finalScreen{
+display:none;
+width:100%;
+padding:35px;
+animation:fadeIn 1s;
+}
+
+.final-title{
+font-size:2rem;
+font-weight:800;
+margin-bottom:20px;
+}
+
+.final-text{
+line-height:1.8;
+font-size:1.1rem;
+margin-bottom:25px;
+}
+
+.secret-btn{
+border:none;
+padding:16px 30px;
+border-radius:40px;
+cursor:pointer;
+font-size:1rem;
+font-weight:700;
+background:#ff4da6;
+color:white;
+box-shadow:0 0 25px rgba(255,77,166,.5);
+transition:.3s;
+}
+
+.secret-btn:hover{
+transform:scale(1.08);
+}
+/* ---------------- SECRET LETTER ---------------- */
+
+#letterSection{
+display:none;
+margin-top:25px;
+animation:fadeIn 1s;
+}
+
+.envelope{
+width:220px;
+height:140px;
+margin:auto;
+position:relative;
+cursor:pointer;
+transition:.8s;
+}
+
+.envelope-base{
+position:absolute;
+bottom:0;
+width:100%;
+height:100%;
+background:#ff9ccf;
+border-radius:12px;
+box-shadow:0 0 25px rgba(255,255,255,.3);
+}
+
+.envelope-flap{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff7cbc;
+clip-path:polygon(0 0,100% 0,50% 55%);
+transform-origin:top;
+transition:1s;
+z-index:5;
+}
+
+.envelope.open .envelope-flap{
+transform:rotateX(180deg);
+}
+
+.letter{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+bottom:15px;
+width:180px;
+padding:18px;
+border-radius:15px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(15px);
+opacity:0;
+color:white;
+line-height:1.6;
+font-weight:600;
+transition:1s;
+box-shadow:0 0 30px rgba(255,255,255,.35);
+}
+
+.envelope.open .letter{
+opacity:1;
+bottom:110px;
+}
+
+/* ---------------- CONFETTI ---------------- */
+
+.confetti{
+position:fixed;
+width:12px;
+height:12px;
+pointer-events:none;
+z-index:999;
+animation:confettiFall linear forwards;
+}
+
+@keyframes confettiFall{
+0%{
+transform:translateY(-50px) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(120vh) rotate(720deg);
+opacity:0;
+}
+}
+
+/* ---------------- EXTRA HEARTS ---------------- */
+
+.mini-heart{
+position:absolute;
+font-size:20px;
+animation:floatMini 4s linear infinite;
+pointer-events:none;
+}
+
+@keyframes floatMini{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+
+/* ---------------- GLOW EFFECTS ---------------- */
+
+.counter,
+.reason-text,
+.question,
+.final-title,
+.celebrate-title{
+text-shadow:
+0 0 10px rgba(255,255,255,.4),
+0 0 20px rgba(255,255,255,.3);
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+
+@keyframes bounceCute{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+
+.secret-btn,
+.yes-btn{
+animation:bounceCute 3s infinite;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+
+@media(max-width:768px){
+
+.question{
+font-size:1.5rem;
+}
+
+.counter{
+font-size:1.7rem;
+}
+
+.reason-text{
+font-size:1.2rem;
+}
+
+.btn{
+padding:14px 24px;
+font-size:1rem;
+}
+
+.celebrate-title,
+.final-title{
+font-size:1.6rem;
+}
+
+}
+
+@media(max-width:500px){
+
+.question{
+font-size:1.2rem;
+}
+
+.reason-text{
+font-size:1rem;
+}
+
+.counter{
+font-size:1.4rem;
+}
+
+.btn{
+padding:12px 20px;
+}
+
+.envelope{
+transform:scale(.9);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+
+<div id="loadingScreen">
+<div class="loading-heart">💖</div>
+<div class="loading-text">Loading Love... 💖</div>
+</div>
+
+<!-- MUSIC -->
+
+<button class="music-btn" id="musicBtn">
+🎵 Music: OFF
+</button>
+
+<audio id="bgMusic" loop>
+<source src="" type="audio/mpeg">
+</audio>
+
+<!-- FLOATING HEARTS -->
+
+<div class="hearts" id="hearts"></div>
+
+<!-- MAIN -->
+
+<div class="wrapper">
+
+<div class="counter-card glass">
+
+<div class="counter">
+💖 Love Counter: ∞
+</div>
+
+<div class="counter-sub">
+Some things can't be counted ❤️
+</div>
+
+</div>
+
+<div class="reason-card glass">
+
+<div class="reason-title">
+Reasons I Like You ❤️
+</div>
+
+<div class="reason-number" id="reasonNumber">
+Reason #1
+</div>
+
+<div class="reason-text" id="reasonText">
+Your smile ❤️
+</div>
+
+</div>
+
+<div id="questionSection">
+
+<div class="question" id="questionText">
+Do you think there might be a chance for us someday? ❤️
+</div>
+
+<div class="buttons">
+
+<button class="btn yes-btn" id="yesBtn">
+YES ❤️
+</button>
+
+<button class="btn no-btn" id="noBtn">
+NO 💔
+</button>
+
+</div>
+
+</div>
+
+<div id="celebration" class="glass">
+
+<div class="celebrate-title">
+You just made my day ❤️
+</div>
+
+<div class="celebrate-text">
+I'll be patient and give you all the time you need.
+<br><br>
+Thank you for giving us a chance 🌸
+</div>
+
+</div>
+
+<div id="finalScreen" class="glass">
+
+<div class="final-title">
+💖 Final Message 💖
+</div>
+
+<div class="final-text">
+
+I know you asked for time, and I respect that.
+<br>
+I don't expect an answer today.
+<br>
+I just wanted you to know that you mean a lot to me ❤️
+
+<br><br>
+
+<strong>Love Counter:</strong> ∞
+
+<br><br>
+
+<strong>Reasons I Like You:</strong>
+Still Counting...
+
+</div>
+
+<button class="secret-btn" id="secretBtn">
+🎁 Open Secret Letter
+</button>
+
+<div id="letterSection">
+
+<div class="envelope" id="envelope">
+
+<div class="envelope-base"></div>
+
+<div class="envelope-flap"></div>
+
+<div class="letter">
+No matter what happens,
+<br><br>
+thank you for being part of my life ❤️
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+  
+// ---------------- LOADING SCREEN ----------------
+
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        const loading = document.getElementById("loadingScreen");
+        loading.style.opacity = "0";
+
+        setTimeout(() => {
+            loading.style.display = "none";
+        }, 1000);
+
+    }, 2000);
+});
+
+// ---------------- FLOATING HEARTS ----------------
+
+const heartsContainer = document.getElementById("hearts");
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (18 + Math.random()*30) + "px";
+
+    const duration = 8 + Math.random()*10;
+
+    heart.style.animationDuration = duration + "s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },duration*1000);
+}
+
+setInterval(createHeart,500);
+
+// ---------------- SPARKLES ----------------
+
+function createSparkle(){
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+
+    sparkle.style.left = Math.random()*window.innerWidth+"px";
+    sparkle.style.top = Math.random()*window.innerHeight+"px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(()=>{
+        sparkle.remove();
+    },2000);
+}
+
+setInterval(createSparkle,300);
+
+// ---------------- REASONS ----------------
+
+const reasons = [
+"Your smile ❤️",
+"The way you laugh 😂",
+"You're kind 🤍",
+"You make boring days better ✨",
+"Talking to you is fun 🎮",
+"You're unforgettable 🌙",
+"Your personality 💖",
+"Everything about you ❤️"
+];
+
+let reasonIndex = 0;
+let reasonCount = 1;
+
+const reasonText = document.getElementById("reasonText");
+const reasonNumber = document.getElementById("reasonNumber");
+
+setInterval(()=>{
+
+    reasonIndex++;
+
+    if(reasonIndex >= reasons.length){
+        reasonIndex = 0;
+    }
+
+    reasonCount++;
+
+    reasonNumber.innerText =
+    "Reason #" + reasonCount;
+
+    reasonText.innerText =
+    reasons[reasonIndex];
+
+},3000);
+
+// ---------------- NO BUTTON ----------------
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const questionText = document.getElementById("questionText");
+
+const messages = [
+
+"Are you sure? 🥺",
+"Really sure? 😭",
+"Please think again ❤️",
+"Just one chance? 💕",
+"I'll wait for you 🌸",
+"Pretty please? 🥹",
+"Last chance to change your mind 😭",
+"You're breaking my heart 💔",
+"Really really sure? 😢"
+
+];
+
+let noClicks = 0;
+
+let yesScale = 1;
+let noScale = 1;
+
+noBtn.addEventListener("click",()=>{
+
+    if(noClicks < messages.length){
+
+        questionText.innerText =
+        messages[noClicks];
+
+        noScale *= 0.85;
+        yesScale *= 1.12;
+
+        noBtn.style.transform =
+        `scale(${noScale})`;
+
+        yesBtn.style.transform =
+        `scale(${yesScale})`;
+
+        const maxX =
+        window.innerWidth - 180;
+
+        const maxY =
+        window.innerHeight - 150;
+
+        noBtn.style.position="fixed";
+
+        noBtn.style.left =
+        Math.random()*maxX + "px";
+
+        noBtn.style.top =
+        Math.random()*maxY + "px";
+
+        noClicks++;
+
+    }else{
+
+        questionText.innerText =
+        "Okay ❤️ I respect your answer.";
+
+    }
+
+});
+
+// ---------------- YES BUTTON ----------------
+
+const celebration =
+document.getElementById("celebration");
+
+const finalScreen =
+document.getElementById("finalScreen");
+
+const questionSection =
+document.getElementById("questionSection");
+
+yesBtn.addEventListener("click",()=>{
+
+    questionSection.style.display="none";
+
+    celebration.style.display="block";
+
+    launchConfetti();
+
+    setTimeout(()=>{
+
+        celebration.style.display="none";
+
+        finalScreen.style.display="block";
+
+    },4000);
+
+});
+
+// ---------------- CONFETTI ----------------
+
+function launchConfetti(){
+
+    for(let i=0;i<200;i++){
+
+        const confetti =
+        document.createElement("div");
+
+        confetti.className =
+        "confetti";
+
+        confetti.style.left =
+        Math.random()*100+"vw";
+
+        confetti.style.background =
+        `hsl(${Math.random()*360},
+        100%,70%)`;
+
+        confetti.style.animationDuration =
+        (3+Math.random()*4)+"s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },7000);
+
+    }
+}
+
+// ---------------- SECRET LETTER ----------------
+
+const secretBtn =
+document.getElementById("secretBtn");
+
+const letterSection =
+document.getElementById("letterSection");
+
+const envelope =
+document.getElementById("envelope");
+
+secretBtn.addEventListener("click",()=>{
+
+    letterSection.style.display="block";
+
+    setTimeout(()=>{
+
+        envelope.classList.add("open");
+
+        createMiniHearts();
+
+    },500);
+
+});
+
+// ---------------- LETTER HEARTS ----------------
+
+function createMiniHearts(){
+
+    for(let i=0;i<30;i++){
+
+        const h =
+        document.createElement("div");
+
+        h.className =
+        "mini-heart";
+
+        h.innerHTML="💖";
+
+        h.style.left =
+        (40+Math.random()*20)+"%";
+
+        h.style.bottom =
+        (120+Math.random()*50)+"px";
+
+        h.style.animationDelay =
+        Math.random()*2+"s";
+
+        document.body.appendChild(h);
+
+        setTimeout(()=>{
+            h.remove();
+        },5000);
+
+    }
+
+}
+
+// ---------------- MUSIC TOGGLE ----------------
+
+const musicBtn =
+document.getElementById("musicBtn");
+
+const bgMusic =
+document.getElementById("bgMusic");
+
+let musicPlaying = false;
+
+musicBtn.addEventListener("click",()=>{
+
+    if(!musicPlaying){
+
+        bgMusic.play();
+
+        musicBtn.innerHTML =
+        "🎵 Music: ON";
+
+        musicPlaying = true;
+
+    }else{
+
+        bgMusic.pause();
+
+        musicBtn.innerHTML =
+        "🎵 Music: OFF";
+
+        musicPlaying = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
